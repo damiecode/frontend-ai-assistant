@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend UI Assistant
 
-## Getting Started
+An AI assistant for junior frontend developers. Learners ask questions about HTML, CSS, JavaScript, React, Next.js or Tailwind, or paste their own code, and get beginner-friendly explanations with examples.
 
-First, run the development server:
+**Live demo:** https://frontend-ai-assistant-alpha.vercel.app (access code required; contact me for one)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Why I built it
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+I teach frontend engineering to cohorts of learners at Lilac Africa. Learners often had questions when I wasn't available to answer them, so I built this prototype to give them guidance in between sessions. The assistant is prompted to respond like a patient senior engineer helping a junior developer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What it raised
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Building and testing it raised the questions I now want to study:
 
-## Learn More
+- **It gives answers.** The current prompt tells the model to always provide working code examples. That makes it useful, but it can also let a learner copy a solution without understanding it.
+- **How much help is the right amount?** When should a tutor give a hint, ask a guiding question, or step back, rather than supply the answer?
+- **How do we know learning happened?** A learner getting working code is not the same as a learner being able to solve the next problem alone.
+- **Where does the teacher fit?** An AI tutor should help teachers see where learners are struggling, not replace them.
 
-To learn more about Next.js, take a look at the following resources:
+This prototype has not yet been evaluated with learners. A small pilot with Lilac learners is the next step.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Planned next steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- A **hint mode** that guides learners through a problem instead of solving it for them
+- A short **pilot study** with learners, collecting feedback on whether the assistant helped them understand rather than just finish tasks
+- A simple **teacher view** summarising the topics learners ask about most
 
-## Deploy on Vercel
+## Tech stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Next.js](https://nextjs.org) (App Router), React, TypeScript
+- Tailwind CSS and shadcn/ui
+- [Groq](https://groq.com) API running `openai/gpt-oss-120b`
+- Hosted on Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Running it locally
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env.local` file in the project root:
+
+   ```
+   GROQ_API_KEY=your_groq_api_key
+   ACCESS_CODE=any_code_you_choose   # optional; leave out to disable the access check
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open http://localhost:3000.
+
+## Author
+
+Mosopefoluwa Damilola Ale, frontend engineer and tutor, interested in human-centred AI for learning.
